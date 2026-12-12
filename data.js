@@ -49,5 +49,5 @@ if(typeof module!=="undefined") module.exports={BASE,PILLARS,EXPERIMENTS,PERSONA
 
 // Deck tab: set ONE of these. Google Slides: File > Share > Publish to web > Embed, copy the src URL.
 // Or upload an exported PDF next to index.html and set DECK_PDF="deck.pdf".
-const DECK_EMBED="";
+const DECK_EMBED="https://docs.google.com/presentation/d/e/2PACX-1vTULKtWi2EF2XprkXzASOtfSYxTYVtB7EeLkl8NyIHSeM39OgkU1rFfL2IFVrFcQtRB8fIs9_qYbjhy/pubembed?start=false&loop=false&delayms=3000";
 const DECK_PDF="";
