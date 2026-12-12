@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Growth Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
+<style>
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#4B4B4B;--mut:#6B6B6B;--line:#E5E5E5;--ac:#0E6FA0;--ac2:#D93636;--ok:#3B7A00;--soft:#F7F7F7;--green:#58CC02;--greend:#58A700;--h1:#58A700;--bluebg:#DDF4FF;--blueline:#84D8FF;--btn:#FFFFFF;--hl:#1F3D00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131F24;--card:#1F2C34;--ink:#F1F7FB;--mut:#9FB1BA;--line:#37464F;--ac:#49C0F8;--ac2:#FF7A7A;--ok:#89E219;--soft:#243842;--h1:#58CC02;--bluebg:#1B3A4B;--blueline:#2B6F95;--btn:#1F2C34}}
+:root[data-theme="dark"]{--bg:#131F24;--card:#1F2C34;--ink:#F1F7FB;--mut:#9FB1BA;--line:#37464F;--ac:#49C0F8;--ac2:#FF7A7A;--ok:#89E219;--soft:#243842;--h1:#58CC02;--bluebg:#1B3A4B;--blueline:#2B6F95;--btn:#1F2C34}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 48px}
+header{padding:24px 0 8px}h1{margin:0;font-size:32px;font-weight:900;letter-spacing:-.01em;color:var(--h1)}h2{font-size:22px;font-weight:800;margin:22px 0 8px}h3{margin:0 0 6px;font-size:18px;font-weight:800}
+b{font-weight:800}a{color:var(--ac)}
+.mut{color:var(--mut)}.small{font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button,select,input{font:inherit;color:inherit}
+button{font-weight:800;color:var(--ink);background:var(--btn);border:2px solid var(--line);border-radius:16px;padding:9px 14px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button.on{background:var(--bluebg);border-color:var(--blueline);color:var(--ac);box-shadow:0 3px 0 var(--blueline)}
+button.pri{background:var(--green);border-color:var(--green);color:var(--hl);box-shadow:0 4px 0 var(--greend);text-transform:uppercase;letter-spacing:.6px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 3px 0 var(--line)}
+.big{font-size:30px;font-weight:900;letter-spacing:-.01em;color:var(--h1)}
+.two{display:grid;gap:18px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.phone{border:9px solid var(--ink);border-radius:38px;background:var(--card);min-height:560px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.phone button{width:100%;text-align:left}.tile{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:11px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.phone .row button{width:auto;flex:1;text-align:center}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:800}
+.bad{color:var(--ac2)}.good{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:2px solid var(--line)}th{font-weight:800}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}tr.pick{cursor:pointer}tr.pick:hover{background:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--green)}input[type=number]{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 8px;font-weight:700}
+.av{width:110px;height:110px;border-radius:50%;margin:6px auto;background:var(--soft);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+.adslot{margin-top:auto;padding-top:28px}.banner{border:2px dashed var(--ac2);padding:10px;text-align:center;border-radius:12px}
+@keyframes walk{0%{left:0}50%{left:calc(100% - 40px)}100%{left:0}}.scene{position:relative;height:90px}.scene span{position:absolute;font-size:36px;animation:walk 6s linear infinite;top:20px}
+@media(prefers-reduced-motion:reduce){.scene span{animation:none}}
+footer{margin-top:32px;border-top:2px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap">
+<header><h1>Learning Growth Lab</h1><div class="mut" id="by"></div>
+<nav id="nav"></nav></header><main id="main"></main>
+<footer class="small mut">Independent candidate concept. Not affiliated with or endorsed by Duolingo. Company figures come from public filings; every lift, price, reach and confidence value is a hypothesis to be tested. All purchases are simulated and no data leaves your browser.</footer>
+</div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), money=v=>(v<0?"−$":"$")+Math.abs(v).toFixed(1)+"M", signed=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"M";
+$("#by").textContent="Growth + monetization experiments"+(CANDIDATE?" · "+CANDIDATE:"")+" · VP of Product application concept";
+let weights=Object.fromEntries(PILLARS.map(p=>[p.id,p.weight])), exps=EXPERIMENTS.map(e=>({...e})), tab="overview", cur="persona", who="pro", S={};
+try{Object.assign(weights,JSON.parse(localStorage.getItem("lgl-w")||"{}"))}catch(e){}
+const ranked=()=>score(exps,weights);
+const TABS=[["overview","Overview"],["segments","Segments & paths"],["lab","Experiments"],["rank","Prioritize"],["deck","Deck"]];
+function render(){
+  $("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?"on":""}" data-tab="${k}">${l}</button>`).join("");
+  ({overview,segments,lab,rank,deck})[tab]();
+}
+function deck(){
+  const e=(typeof DECK_EMBED!=="undefined"&&DECK_EMBED)||"", f=(typeof DECK_PDF!=="undefined"&&DECK_PDF)||"";
+  const src=e||f;
+  $("#main").innerHTML=`<h2>The pitch deck</h2>`+(src
+   ?`<div style="position:relative;width:100%;aspect-ratio:16/9;min-height:320px;border:2px solid var(--swan,#e5e5e5);border-radius:16px;overflow:hidden"><iframe src="${src}" title="Pitch deck" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>
+     <p class="small mut">${f?`<a href="${f}" target="_blank" rel="noopener">Open the deck in a new tab</a>`:""}</p>`
+   :`<div class="card"><p>The deck is not connected yet. Set <b>DECK_EMBED</b> (a Google Slides "Publish to web" embed link) or <b>DECK_PDF</b> (a file such as deck.pdf uploaded next to index.html) in data.js.</p></div>`);
+}
+function overview(){
+  const stat=(v,l)=>`<div class="card"><div class="big">${v}</div><div class="mut small">${l}</div></div>`;
+  $("#main").innerHTML=`<h2>The opening: users are accelerating, in-app purchases are not</h2>
+  <div class="grid">${stat("64.9M","Daily active users, Q3 2026, +29% YoY")}${stat("13.1M","Paid subscribers, +14% YoY")}${stat("$316.1M","Q3 bookings, +12% YoY")}${stat("−38%","In-app purchase revenue YoY ($11.1M → $6.9M)")}</div>
+  <p>DAUs are growing about twice as fast as paid subscribers. Max is being retired and Video Call is moving into Super. The proposal: <b>make the app fit the person</b>, then sell things that fit that person.</p>
+  <h2>Four pillars for prioritization</h2><div class="grid">${PILLARS.map(p=>`<div class="card"><h3>${p.name} <span class="tag">${p.weight}%</span></h3><div>${p.test}</div><div class="mut small">From: ${p.source}</div></div>`).join("")}</div>
+  <p class="small mut">Sources: <a href="https://investors.duolingo.com/static-files/e1ee336e-b024-486f-875c-afd722653067">Q3 2026 shareholder letter</a></p>
+  <button class="pri" data-tab="lab">Try the ${exps.length} experiments</button>`;
+}
+function segments(){
+  const p=PERSONAS.find(x=>x.id===who);
+  $("#main").innerHTML=`<h2>Four starting personas and the path each is nudged along</h2>
+  <p class="mut small">These are hypotheses. Age is only the first cut: motivation and behaviour should override it, and learners can switch.</p>
+  <div class="row">${PERSONAS.map(x=>`<button class="${x.id===who?"on":""}" data-who="${x.id}">${x.age} · ${x.name}</button>`).join("")}</div>
+  <div class="two" style="margin-top:12px"><div class="phone">${homeScreen(p)}</div><div>
+  <div class="card"><h3>${p.name}</h3><p>${p.who}</p><p><b>Motivation:</b> ${p.drive}<br><b>Friction:</b> ${p.friction}<br><b>Fair way to pay:</b> ${p.pay}</p></div>
+  <h3 style="margin-top:14px">Winning path</h3>${p.path.map((s,i)=>`<div class="tile" style="margin-bottom:6px"><b>${i+1}.</b> ${s}</div>`).join("")}</div></div>
+  <h2>Public evidence so far</h2><div class="scroll"><table><tr><th>Finding</th><th>Implication</th></tr>
+  <tr><td>Nearly 30% of learners 60+ had a 365+ day streak, under 5% of ages 13–17 (2023)</td><td>One habit design does not fit all ages</td></tr>
+  <tr><td>Over 75% of learners in India are under 30; 36% in Germany are 40+</td><td>Persona mix differs by market</td></tr>
+  <tr><td>Italian learners in the U.S. lead with travel (22%) and brain training (17%)</td><td>Motivation can matter more than age</td></tr></table></div>
+  <p class="small mut">Sources: <a href="https://blog.duolingo.com/which-generation-most-serious-about-streak/">streaks by generation</a>, <a href="https://blog.duolingo.com/dear-duolingo-how-does-language-learning-differ-between-generations">generational differences</a></p>
+  <div class="card"><h3>Internal data I would pull first</h3>D1/D14/D30 retention, lesson completion, subscriber conversion and IAP spend, cut by age band × motivation × market × platform. Then cluster on behaviour (session time, mode, game engagement) and see whether it predicts retention better than age.</div>`;
+}
+const homeScreen=p=>`<div class="mut small">${p.name}'s home</div><h3>${p.home.title}</h3>${p.home.cards.map(c=>`<div class="tile">${c}</div>`).join("")}<button class="pri">Start lesson</button>`;
+function lab(){
+  const list=ranked(), e=list.find(x=>x.id===cur);
+  $("#main").innerHTML=`<div class="row" style="margin-top:12px">${["Growth","Monetization"].map(t=>`<div style="width:100%"><span class="mut small">${t}</span><div class="row">${exps.filter(x=>x.type===t).map(x=>`<button class="${x.id===cur?"on":""}" data-exp="${x.id}">${x.name}</button>`).join("")}</div></div>`).join("")}</div>
+  <div class="two" style="margin-top:14px"><div class="phone" id="phone"></div><div>
+  <div class="card"><h3>${e.name} <span class="tag">rank ${list.indexOf(e)+1} of ${list.length}</span> <span class="tag">score ${e.score}</span></h3>
+  ${e.policy?`<p class="bad"><b>Policy tension:</b> ${e.policy}</p>`:""}${e.gated?`<p class="bad">Trust rating of 2 or less: ranked below the first-line experiments whatever it might earn.</p>`:""}
+  <p><b>Idea:</b> ${e.idea}<br><b>Today:</b> ${e.today}<br><b>Primary metric:</b> ${e.metric}<br><b>Guardrail:</b> ${e.guard}<br><b>Stop if:</b> ${e.stop}</p></div>
+  <div class="card" style="margin-top:10px"><h3>Growth value (annual)</h3><div class="big">${money(e.total)}</div>
+  <div class="small mut">${signed(e.dau)} DAU × $${BASE.bookingsPerDau} bookings per DAU, plus ${money(e.direct)} direct purchases. Confidence-adjusted: ${money(e.adj)}.</div>
+  <div class="grid" style="margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+  ${[["reach","Reach (% of DAU)",100],["lift","DAU lift (%)",100],["take","Buyers per year (%)",100],["price","$ per buyer",1],["conf","Confidence (%)",100]].map(([k,l,m])=>`<label class="small">${l}<input type="number" step="any" data-k="${k}" data-m="${m}" value="${+(e[k]*m).toFixed(3)}"></label>`).join("")}</div></div></div></div>`;
+  demo();
+}
+function rank(){
+  const list=ranked();
+  $("#main").innerHTML=`<h2>Ranked backlog</h2><div class="grid">${PILLARS.map(p=>`<label class="card"><b>${p.name}</b><div class="small mut">Weight <span id="w-${p.id}">${weights[p.id]}</span></div><input type="range" min="0" max="60" step="5" value="${weights[p.id]}" data-w="${p.id}"></label>`).join("")}</div>
+  <div class="card" style="margin-top:12px"><div class="scroll" id="tbl"></div></div>
+  <p class="small mut">Score = weighted pillar ratings (0–5). Trust and speed are judgement calls. Habit and revenue scale with the square root of confidence-adjusted DAU and direct purchase value, relative to the best idea. Trust of 2 or less is gated to the bottom. Growth values overlap and should not be added together.</p>`;
+  table(list);
+}
+function table(list){
+  $("#tbl").innerHTML=`<table><tr><th>#</th><th>Experiment</th><th>Type</th><th class="n">Score</th><th class="n">DAU</th><th class="n">Value/yr</th><th class="n">Adjusted</th></tr>${list.map((r,i)=>`<tr class="pick" data-exp="${r.id}"><td>${i+1}</td><td><button data-exp="${r.id}">${r.name}</button>${r.policy?' <span class="tag bad">policy test</span>':r.gated?' <span class="tag bad">gated</span>':""}</td><td>${r.type}</td><td class="n">${r.score}</td><td class="n">${signed(r.dau)}</td><td class="n">${money(r.total)}</td><td class="n">${money(r.adj)}</td></tr>`).join("")}</table>`;
+}
+// ---- interactive demos
+const btn=(a,l,c="")=>`<button class="${c}" data-a="${a}">${l}</button>`, tile=h=>`<div class="tile">${h}</div>`;
+const BITES=[["What is an AI model's context window?",["The text it can consider at once","The size of your screen","Its training budget"],0],["Vibe coding: what comes right after the AI writes your app?",["Ship it unread","Run it and test what it does","Delete the prompt"],1],["An AI startup says it has 10,000 sign-ups. Best next question?",["How many came back last week?","What colour is the logo?","Is the founder famous?"],0]];
+const D={
+ persona:s=>{const p=PERSONAS.find(x=>x.id===(s.p||"pro"));return `<div class="small mut">Who is learning?</div><div class="row">${PERSONAS.map(x=>btn("p:"+x.id,x.age,x.id===p.id?"on":"")).join("")}</div>${homeScreen(p)}`},
+ aibites:s=>{const i=s.i||0;if(i>=BITES.length)return `<h3>Done: ${s.ok||0} of ${BITES.length}</h3>${tile("Streak kept. Next bite tomorrow.")}${btn("reset","Play again","pri")}`;const [q,o,a]=BITES[i];return `<div class="small mut">2-minute AI bite · ${i+1}/${BITES.length} · sample content</div><h3>${q}</h3>${o.map((t,j)=>btn("ans:"+j,t,s.pick===j?"on":"")).join("")}${s.pick!=null?tile(s.pick===a?'<b class="good">Correct.</b>':`<b class="bad">Not quite.</b> Answer: ${o[a]}`)+btn("next","Continue","pri"):""}`},
+ powerhour:s=>{const t=s.t||"16:00",on=s.on;return `<h3>Pick your 3x window</h3><div class="row">${["07:30","12:30","16:00","21:00"].map(x=>btn("t:"+x,x,x===t?"on":"")).join("")}</div>${tile(`15 minutes from <b>${t}</b>, daily. One change per week.`)}${btn("toggle",on?"Demo clock: inside window ✓":"Demo clock: outside window")}${btn("lesson","Finish a lesson","pri")}<div class="big">${s.xp||0} XP</div>${s.last?tile(s.last):""}`},
+ modes:s=>{const m=s.m||"audio";return `<div class="row">${btn("m:audio","Audio only",m==="audio"?"on":"")}${btn("m:video","Video only",m==="video"?"on":"")}</div>${m==="audio"?`<h3>Listen: no reading needed</h3>${btn("say","▶ Play phrase")}`:`<h3>Watch: no sound, no typing</h3><div class="tile scene"><span>🚶</span></div>${tile("Caption: <i>Un café, por favor.</i>")}`}<div class="small mut">What was asked for?</div>${["A coffee","The bill","A train ticket"].map((t,i)=>btn("pick:"+i,t,s.pick===i?"on":"")).join("")}${s.pick!=null?tile(s.pick===0?'<b class="good">Correct: a coffee.</b>':'<b class="bad">It was a coffee.</b> Try again.'):""}`},
+ boostbuy:s=>`<h3>3x XP boost</h3><div class="big" id="clock">${fmt(s.sec??120)}</div>${tile("Boost ends soon. League points from paid time are capped.")}${s.done?tile('<b class="good">+15:00 added.</b> Simulated purchase.'):btn("buy","Add 15 minutes · $0.99","pri")+btn("no","No thanks")}`,
+ avatar:s=>{const g=s.g??500,own=s.own||[],items=[["🎩","Top hat",200],["🕶️","Shades",150],["🎒","Travel pack",300]];return `<div class="av">${s.wear||"🙂"}</div><div class="row"><b>${g} gems</b></div>${items.map(([i,n,c])=>btn("get:"+i+":"+c,`${i} ${n} · ${own.includes(i)?"owned, tap to wear":c+" gems"}`)).join("")}${btn("gems","Get 500 gems · $4.99 (simulated)")}${s.msg?tile(s.msg):""}${tile("Fixed prices, no random boxes.")}`},
+ streak:s=>`<h3>🔥 42-day streak</h3>${tile("Existing items, one bundle: 2 streak freezes + 300 gems.")}${s.own?tile('<b class="good">Added.</b> 2 freezes equipped. Simulated.'):btn("buy","Get the bundle · $2.99","pri")+btn("no","Not now")}${tile("No countdown and no loss-framing copy.")}`,
+ pair:s=>{const a=s.a||0,b=s.b||0,w=Math.min(a,b),gap=a-b;return `<h3>You + Sam: partner pass</h3>${tile(`You: ${"●".repeat(a)}${"○".repeat(5-a)}<br>Sam: ${"●".repeat(b)}${"○".repeat(5-b)}`)}<div class="row">${btn("a","+ You practise")}${btn("b","+ Sam practises")}</div>${tile(`Shared chest: ${w}/5. Counts only when both practise.`)}${Math.abs(gap)>=2?tile(`<b class="bad">${gap>0?"Sam":"You"} fell behind.</b> Offer: nudge, lower the goal, or convert to one seat at half price.`)+btn("nudge","Send a friendly nudge"):""}${s.msg?tile(s.msg):""}`},
+ segments:s=>`<h3>Pick a segment</h3>${["Travel: airport & hotel","Work: meetings","Food: ordering"].map((t,i)=>btn("seg:"+i,t+" · $3.99",s.seg===i?"on":"")).join("")}${s.seg!=null?(s.ok?tile('<b class="good">Unlocked as a side pack.</b> Your Path position is unchanged.'):tile("Readiness check first: <i>«¿Dónde está la puerta?»</i> means…")+btn("ready:1","Where is the gate?")+btn("ready:0","Where is the coffee?")+(s.msg?tile(s.msg):"")):""}`,
+ banner:s=>{const pg=s.pg||"start",ad=s.minor?"":`<div class="adslot"><div class="banner" id="ad"${Date.now()<(s.until||0)?"":' style="visibility:hidden"'}>Ad · AdMob 320×50</div></div>`;
+  return `<div class="row">${btn("age:adult","Adult, free",!s.minor?"on":"")}${btn("age:minor","Age 13–17",s.minor?"on":"")}</div>${pg==="start"?`<h3>Lesson 4: food</h3>${tile("5 exercises · about 3 minutes")}${btn("go:lesson","Start lesson","pri")}${ad}`:pg==="lesson"?`${tile("<b>La manzana</b> means…")}${btn("go:end","The apple")}${btn("go:end","The house")}${tile("No ads while you learn.")}`:`<h3>Lesson complete</h3>${tile("+15 XP")}${btn("go:start","Continue","pri")}${ad}`}${s.minor&&pg!=="lesson"?tile("No banner for ages 13–17."):""}`},
+ exchange:s=>{const L=s.l||"es",t=L==="es"?"Spanish":"English",o=L==="es"?"English":"Spanish",slots=["Tue 7:00 PM","Thu 12:30 PM","Sat 10:00 AM"],st=s.st||0;
+  if(s.minor)return `<div class="row">${btn("age:adult","Adult")}${btn("age:minor","Age 13–17","on")}</div>${tile("Exchanges start with adults 18+ only. Teens keep AI Video Call.")}`;
+  const head=`<div class="row">${btn("age:adult","Adult","on")}${btn("age:minor","Age 13–17")}</div>`;
+  if(st===0)return head+`<h3>Learn from each other</h3><div class="small mut">I speak…</div><div class="row">${btn("xl:es","English, learning Spanish",L==="es"?"on":"")}${btn("xl:en","Spanish, learning English",L==="en"?"on":"")}</div>${tile("30 minutes: 15 in "+t+", 15 in "+o+". Free for both.")}<div class="small mut">Pick a time</div>${slots.map((x,i)=>btn("xs:"+i,x)).join("")}`;
+  if(st===1)return head+`<h3>You're booked</h3>${tile("<b>"+slots[s.slot||0]+"</b> · 30 minutes")}${tile("Matched with <b>Marta</b> (sample): speaks "+t+", learning "+o)}${tile("Reminder sent. One-tap reschedule. No names or contact details are shared, and the call runs inside the app.")}${btn("xj","Join session (demo)","pri")}${btn("reset","Start over")}`;
+  if(st===2){const h=s.h||0;return `<div class="small mut">Minutes ${h?"15–30":"0–15"} · everyone speaks ${h?o:t}</div><h3>${h?"Now you help Marta with "+o:"Marta helps you with "+t}</h3>${tile("Topic card: ordering food")}${btn("xw","Switch languages (minute 15)")}${btn("xr","Report or block")}${s.msg?tile(s.msg):""}${btn("xe","End session","pri")}`}
+  return `<h3>How was it?</h3><div class="row">${[1,2,3,4,5].map(n=>btn("xstar:"+n,"★"+n,s.rate===n?"on":"")).join("")}</div>${s.rate?tile("Thanks. +30 XP, and the session counts toward both streaks."):""}${btn("reset","Book another")}`},
+ onetap:s=>{const v=s.v||"one",step=s.step||0,screens=["See what you're missing","Compare plans","Your learning insights","Choose a plan"];return `<div class="row">${btn("v:long","Long flow",v==="long"?"on":"")}${btn("v:one","Hot moment",v==="one"?"on":"")}</div>${tile("Moment: you just ran out of energy mid-lesson.")}${s.paid?`<h3 class="good">Done in ${s.paid} tap${s.paid>1?"s":""}</h3>${tile("Simulated. Real build uses the app store payment sheet, with price and renewal terms shown.")}${btn("reset","Reset")}`:v==="one"?`<h3>Super, annual</h3>${tile("$84.99/year (example price). Renews yearly. Cancel any time.")}${btn("pay","Buy now","pri")}${btn("no","Keep learning free")}`:`<h3>${screens[step]}</h3>${tile("Screen "+(step+1)+" of "+screens.length)}${btn(step<3?"step":"pay",step<3?"Continue":"Buy now","pri")}`}`}
+};
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+let adTimer;
+function demo(){const el=$("#phone");if(!el)return;const s=S[cur]||(S[cur]={});clearTimeout(adTimer);
+  if(cur==="banner"){const k=(s.pg||"start")+(s.minor?"m":"");if(s.key!==k){s.key=k;s.until=Date.now()+4000}adTimer=setTimeout(()=>{const a=$("#ad");if(a)a.style.visibility="hidden"},Math.max(0,s.until-Date.now()))}
+  el.innerHTML=D[cur](s);}
+setInterval(()=>{const s=S.boostbuy,c=$("#clock");if(tab==="lab"&&cur==="boostbuy"&&c&&s){s.sec=Math.max(0,(s.sec??120)-1);c.textContent=fmt(s.sec)}},1000);
+function act(a){
+  const s=S[cur],[k,v,w]=a.split(":");
+  if(k==="p")s.p=v; if(k==="ans")s.pick??=+v;
+  if(k==="next"){s.ok=(s.ok||0)+(s.pick===BITES[s.i||0][2]);s.i=(s.i||0)+1;s.pick=null}
+  if(k==="reset")S[cur]={v:s.v};
+  if(k==="t")s.t=a.slice(2); if(k==="toggle")s.on=!s.on;
+  if(k==="lesson"){const x=s.on?45:15;s.xp=(s.xp||0)+x;s.last=`+${x} XP${s.on?" (3x)":""}`}
+  if(k==="m"){s.m=v;s.pick=null} if(k==="pick")s.pick=+v;
+  if(k==="say"&&window.speechSynthesis){const u=new SpeechSynthesisUtterance("Un café, por favor");u.lang="es-ES";speechSynthesis.speak(u)}
+  if(cur==="boostbuy"){if(k==="buy"){s.sec=(s.sec??120)+900;s.done=true}if(k==="no")s.done=false}
+  if(k==="get"){s.own=s.own||[];s.g=s.g??500;if(!s.own.includes(v)){if(s.g<+w){s.msg="Not enough gems.";return demo()}s.g-=+w;s.own.push(v)}s.wear="🙂"+v;s.msg=""}
+  if(k==="gems"){s.g=(s.g??500)+500;s.msg="500 gems added (simulated)."}
+  if(cur==="streak"&&k==="buy")s.own=true;
+  if(cur==="pair"){if(k==="a")s.a=Math.min(5,(s.a||0)+1);if(k==="b")s.b=Math.min(5,(s.b||0)+1);s.msg=k==="nudge"?"Nudge sent. One per day at most.":""}
+  if(k==="seg"){s.seg=+v;s.ok=false;s.msg=""} if(k==="ready"){s.ok=v==="1";s.msg=s.ok?"":"Not ready yet. Here is a free 2-minute warm-up before you pay."}
+  if(k==="age")s.minor=v==="minor"; if(k==="go")s.pg=v;
+  if(k==="v"){S[cur]={v};} if(k==="step")s.step=(s.step||0)+1; if(k==="pay")s.paid=(s.step||0)+1;
+  if(cur==="exchange"){if(k==="xl")s.l=v;if(k==="xs"){s.slot=+v;s.st=1}if(k==="xj"){s.st=2;s.h=0;s.msg=""}if(k==="xw")s.h=s.h?0:1;if(k==="xr")s.msg="Report sent. Session paused. Reviewed within 24 hours.";if(k==="xe")s.st=3;if(k==="xstar")s.rate=+v}
+  demo();
+}
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-tab],[data-who],[data-exp],[data-a]");if(!t)return;const d=t.dataset;
+  if(d.a)return act(d.a);
+  if(d.tab)tab=d.tab; if(d.who)who=d.who; if(d.exp){cur=d.exp;tab="lab";if(S[cur])S[cur].key=null} render();});
+document.addEventListener("input",ev=>{const id=ev.target.dataset.w;if(!id)return;weights[id]=+ev.target.value;$("#w-"+id).textContent=ev.target.value;table(ranked());try{localStorage.setItem("lgl-w",JSON.stringify(weights))}catch(e){}});
+document.addEventListener("change",ev=>{const {k,m}=ev.target.dataset;if(!k)return;const v=parseFloat(ev.target.value);if(!isNaN(v)){exps.find(e=>e.id===cur)[k]=v/+m;lab()}});
+render();
+</script></body></html>
