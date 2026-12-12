@@ -66,7 +66,7 @@ function overview(){
   $("#main").innerHTML=`<h2>The opening: users are accelerating, in-app purchases are not</h2>
   <div class="grid">${stat("64.9M","Daily active users, Q3 2026, +29% YoY")}${stat("13.1M","Paid subscribers, +14% YoY")}${stat("$316.1M","Q3 bookings, +12% YoY")}${stat("−38%","In-app purchase revenue YoY ($11.1M → $6.9M)")}</div>
   <p>DAUs are growing about twice as fast as paid subscribers. Max is being retired and Video Call is moving into Super. The proposal: <b>make the app fit the person</b>, then sell things that fit that person.</p>
-  <h2>Four pillars for prioritization</h2><div class="grid">${PILLARS.map(p=>`<div class="card"><h3>${p.name} <span class="tag">${p.weight}%</span></h3><div>${p.test}</div><div class="mut small">From: ${p.source}</div></div>`).join("")}</div>
+  <h2>Four pillars for prioritization</h2><div class="grid">${PILLARS.map(p=>`<div class="card"><h3>${p.name} <span class="tag">${p.weight}%</span></h3><div style="margin:8px 0 14px">${p.test}</div></div>`).join("")}</div>
   <p class="small mut">Sources: <a href="https://investors.duolingo.com/static-files/e1ee336e-b024-486f-875c-afd722653067">Q3 2026 shareholder letter</a></p>
   <button class="pri" data-tab="lab">Try the ${exps.length} experiments</button>`;
 }
@@ -103,10 +103,15 @@ function rank(){
   const list=ranked();
   $("#main").innerHTML=`<h2>Ranked backlog</h2><div class="grid">${PILLARS.map(p=>`<label class="card"><b>${p.name}</b><div class="small mut">Weight <span id="w-${p.id}">${weights[p.id]}</span></div><input type="range" min="0" max="60" step="5" value="${weights[p.id]}" data-w="${p.id}"></label>`).join("")}</div>
   <div class="card" style="margin-top:12px"><div class="scroll" id="tbl"></div></div>
+  <h2>How each score is calculated</h2>
+  <div class="card"><p><b>Score</b> = (Trust weight × Trust + Habit weight × Habit + Revenue weight × Revenue + Speed weight × Speed) ÷ 5 ÷ weight total × 100, where each rating is 0–5.</p>
+  <ul class="small"><li><b>Habit</b> = 5 × √(confidence × DAU gain ÷ best DAU gain). DAU gain = 64.9M × reach × lift.</li><li><b>Revenue</b> = 5 × √(confidence × direct purchases ÷ best direct purchases). Direct purchases = 64.9M × reach × buyers × price.</li><li><b>Trust</b> and <b>Speed</b> are judgement calls (0–5). Trust of 2 or less is held at the bottom.</li><li><b>Value/yr</b> = direct purchases + DAU gain × $20 (FY2026 bookings per DAU). Adjusted = Value × confidence.</li></ul>
+  <div class="scroll" id="tbl2"></div></div>
   <p class="small mut">Score = weighted pillar ratings (0–5). Trust and speed are judgement calls. Habit and revenue scale with the square root of confidence-adjusted DAU and direct purchase value, relative to the best idea. Trust of 2 or less is gated to the bottom. Growth values overlap and should not be added together.</p>`;
   table(list);
 }
 function table(list){
+  if($("#tbl2"))$("#tbl2").innerHTML=`<table><tr><th>Experiment</th><th class="n">Reach</th><th class="n">Lift</th><th class="n">Conf.</th><th class="n">Habit</th><th class="n">Revenue</th><th class="n">Trust</th><th class="n">Speed</th><th class="n">Score</th></tr>${list.map(r=>`<tr><td>${r.name}</td><td class="n">${Math.round(r.reach*100)}%</td><td class="n">${(r.lift*100).toFixed(1)}%</td><td class="n">${Math.round(r.conf*100)}%</td><td class="n">${r.s.habit.toFixed(1)}</td><td class="n">${r.s.revenue.toFixed(1)}</td><td class="n">${r.s.trust}</td><td class="n">${r.s.speed}</td><td class="n">${r.score}</td></tr>`).join("")}</table>`;
   $("#tbl").innerHTML=`<table><tr><th>#</th><th>Experiment</th><th>Type</th><th class="n">Score</th><th class="n">DAU</th><th class="n">Value/yr</th><th class="n">Adjusted</th></tr>${list.map((r,i)=>`<tr class="pick" data-exp="${r.id}"><td>${i+1}</td><td><button data-exp="${r.id}">${r.name}</button>${r.policy?' <span class="tag bad">policy test</span>':r.gated?' <span class="tag bad">gated</span>':""}</td><td>${r.type}</td><td class="n">${r.score}</td><td class="n">${signed(r.dau)}</td><td class="n">${money(r.total)}</td><td class="n">${money(r.adj)}</td></tr>`).join("")}</table>`;
 }
 // ---- interactive demos
