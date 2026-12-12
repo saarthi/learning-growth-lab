@@ -2,7 +2,7 @@
 const CANDIDATE = "Aarthi Srinivasan"; // put your name here
 const BASE = { dau: 64.9, bookingsPerDau: 20 }; // Q3 2026 DAU (M); FY26 bookings guide $1,296M / 64.9M ≈ $20
 const PILLARS = [
-  { id:"trust", name:"Protect the long view", weight:30, source: "Take the Long View + 'never at the expense of learners", test:"Would a learner thank us for this in a year?" },
+  { id:"trust", name:"Protect the long view", weight:30, source: "Take the Long View + Never at the expense of learners", test:"Would a learner thank us for this in a year?" },
   { id:"habit", name:"Grow the daily habit", weight:30, source: "DAUs, First hero metrics", test:"Does it bring people back tomorrow and finish more lessons?" },
   { id:"revenue", name:"Earn revenue that adds value", weight:25, source:"Revenue, Second hero metric; free learning stays free", test:"Does paying make the experience better, not the free one worse?" },
   { id:"speed", name:"Learn fast, then double down", weight:15, source:"Ship It, Show Don't Tell, The Green Machine", test:"Can a polished V1 give a clear A/B answer in weeks?" }
