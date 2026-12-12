@@ -45,10 +45,10 @@ footer{margin-top:32px;border-top:2px solid var(--line);padding-top:12px}
 <script>
 const $=s=>document.querySelector(s), money=v=>(v<0?"−$":"$")+Math.abs(v).toFixed(1)+"M", signed=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"M";
 $("#by").textContent="Growth + monetization experiments"+(CANDIDATE?" · "+CANDIDATE:"")+" · VP of Product application concept";
-let weights=Object.fromEntries(PILLARS.map(p=>[p.id,p.weight])), exps=EXPERIMENTS.map(e=>({...e})), tab="overview", cur="persona", who="pro", S={};
+let weights=Object.fromEntries(PILLARS.map(p=>[p.id,p.weight])), exps=EXPERIMENTS.map(e=>({...e})), tab=((typeof DECK_EMBED!=="undefined"&&DECK_EMBED)||(typeof DECK_PDF!=="undefined"&&DECK_PDF))?"deck":"overview", cur="persona", who="pro", S={};
 try{Object.assign(weights,JSON.parse(localStorage.getItem("lgl-w")||"{}"))}catch(e){}
 const ranked=()=>score(exps,weights);
-const TABS=[["overview","Overview"],["segments","Segments & paths"],["lab","Experiments"],["rank","Prioritize"],["deck","Deck"]];
+const TABS=[["deck","Deck"],["overview","Overview"],["segments","Segments & paths"],["lab","Experiments"],["rank","Prioritize"]];
 function render(){
   $("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?"on":""}" data-tab="${k}">${l}</button>`).join("");
   ({overview,segments,lab,rank,deck})[tab]();
