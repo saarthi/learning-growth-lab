@@ -39,12 +39,12 @@ footer{margin-top:32px;border-top:2px solid var(--line);padding-top:12px}
 </style></head><body><div class="wrap">
 <header><h1>Learning Growth Lab</h1><div class="mut" id="by"></div>
 <nav id="nav"></nav></header><main id="main"></main>
-<footer class="small mut">Independent candidate concept. Not affiliated with or endorsed by Duolingo. Company figures come from public filings; every lift, price, reach and confidence value is a hypothesis to be tested. All purchases are simulated and no data leaves your browser.</footer>
+<footer class="small mut">Independent concept. Not affiliated with or endorsed by Duolingo. Company figures come from public filings; every lift, price, reach and confidence value is a hypothesis to be tested. All purchases are simulated and no data leaves your browser.</footer>
 </div>
 <script src="data.js"></script>
 <script>
 const $=s=>document.querySelector(s), money=v=>(v<0?"−$":"$")+Math.abs(v).toFixed(1)+"M", signed=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"M";
-$("#by").textContent="Growth + monetization experiments"+(CANDIDATE?" · "+CANDIDATE:"")+" · VP of Product application concept";
+$("#by").textContent="Growth + monetization experiments"+(CANDIDATE?" · "+CANDIDATE:"")+";
 let weights=Object.fromEntries(PILLARS.map(p=>[p.id,p.weight])), exps=EXPERIMENTS.map(e=>({...e})), tab=((typeof DECK_EMBED!=="undefined"&&DECK_EMBED)||(typeof DECK_PDF!=="undefined"&&DECK_PDF))?"deck":"overview", cur="persona", who="pro", S={};
 try{Object.assign(weights,JSON.parse(localStorage.getItem("lgl-w")||"{}"))}catch(e){}
 const ranked=()=>score(exps,weights);
