@@ -1,6 +1,6 @@
 # Learning Growth Lab
 Clickable prototype of 11 growth and monetization experiments. Static site: no build step, no dependencies.
-Independent candidate concept, not affiliated with Duolingo.
+Independent concept, not affiliated with Duolingo.
 
 ## Edit
 `data.js` holds your name (`CANDIDATE`), pillars, personas and every assumption.

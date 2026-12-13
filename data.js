@@ -1,4 +1,4 @@
-// All reach / lift / price / confidence / trust / speed values are the candidate's HYPOTHESES, not company data.
+// All reach / lift / price / confidence / trust / speed values are my HYPOTHESES, not company data.
 const CANDIDATE = "Aarthi Srinivasan"; // put your name here
 const BASE = { dau: 64.9, bookingsPerDau: 20 }; // Q3 2026 DAU (M); FY26 bookings guide $1,296M / 64.9M ≈ $20
 const PILLARS = [
