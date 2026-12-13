@@ -1,4 +1,4 @@
-# Learning Growth Lab
+# Duo Growth Lab
 Clickable prototype of 11 growth and monetization experiments. Static site: no build step, no dependencies.
 Independent concept, not affiliated with Duolingo.
 
